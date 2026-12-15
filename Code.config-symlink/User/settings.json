@@ -44,7 +44,6 @@
         "suppressWelcomeNotice": true
     },
     "git.autofetch": true,
-    "openInGitHub.gitHubDomain": "https://skreia.teu.tomra.corp",
-    "openInGitHub.requireSelectionForLines": false, // If enabled, the copied or opened URL won't include line number(s) unless there's an active selection
-    "openInGitHub.providerType": "gitlab" //github, gitlab, bitbucket, ...
+    // Work-specific openInGitHub settings belong in a local VS Code profile.
+    "openInGitHub.requireSelectionForLines": false // If enabled, the copied or opened URL won't include line number(s) unless there's an active selection
 }

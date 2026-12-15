@@ -1,8 +1,14 @@
-# Sample gitconfig
+# Rendered by `mise bootstrap` from git/gitconfig.tera.
+# Machine-specific values (name, email) come from `mise vars`, not this repo.
 [user]
-        name = AUTHORNAME
-        email = AUTHOREMAIL
+        name = {{ vars.git_name }}
+        email = {{ vars.git_email }}
+{% if vars.work_email %}
+[includeIf "gitdir:~/{{ vars.work_folder }}/"]
+    path = ~/.config/git/work.gitconfig
+{% endif %}
 
+# End of personal stuff - cutnpaste from here
 [alias]
         co = checkout
         ci = commit
@@ -18,7 +24,6 @@
         logpretty = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%Creset'
         loll = log --graph --pretty=format:'%Cred%h%Creset %C(yellow)%d%Creset %s %Cgreen%cn (%e) (%cr)%Creset' --all
         lollb = log --pretty=format:'%Cred%h%Creset %C(yellow)%d%Creset %s %Cgreen%cn (%e) (%cr)%Creset' --first-parent
-        lolllb = log --pretty=format:'%Cred%h%Creset %C(yellow)%d%Creset %s %Cgreen%cn (%e) (%cr)%Creset' --name-status --first-parent
         alias = config --get-regexp 'alias.*'
         # this is aliased to git reset --soft HEAD^ by git-sh, but by overriding it here I dont get so confused when I forget "stash" in "stash pop"
         pop = stash pop
@@ -33,7 +38,7 @@
         status = auto
         branch = auto
         ui = true
-        
+
 [color "branch"]
        current = yellow reverse
        local = yellow
@@ -49,11 +54,13 @@
        added = yellow
        changed = green
        untracked = cyan
-       
+
 [core]
         excludesfile = ~/.gitignore
         editor = vim
         autocrlf = input
+[credential]
+        helper = {% if os() == "macos" %}osxkeychain{% else %}cache{% endif %}
 [apply]
         whitespace = nowarn
 [merge]
@@ -67,8 +74,4 @@
 [help]
         autocorrect = 1
 [push]
-	default = current
-
-[includeIf "gitdir:~/WORKFOLDER/"]
-    path = ~/WORKFOLDER/.gitconfig
-
+        default = current

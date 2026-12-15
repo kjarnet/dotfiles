@@ -12,7 +12,7 @@ echo "ssm-list <profile>\n"\
 rds-tunnel() {
     if [ "$#" -ne 3 ]; then
         echo "Usage:"
-        echo "    $0 <tomraconnect profile> <RDS host> <port on local machine>"
+        echo "    $0 <profile> <RDS host> <port on local machine>"
         return
     fi
 
