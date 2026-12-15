@@ -1,0 +1,85 @@
+# Machine setup and dotfiles, applied with `mise bootstrap`.
+#
+# Personal values are asked for by `mise vars prompt` (or
+# `mise bootstrap --prompt-vars`) and stored in mise's state directory, never in
+# this public repository. Machine-specific overrides belong in
+# `mise.local.toml`, which is gitignored.
+#
+# The defaults below are placeholders so that the config loads before anyone has
+# answered the prompts. Run `mise vars prompt` (or `./bootstrap.sh`) on a new
+# machine to replace them.
+
+[vars.git_name]
+default = "Your Name"
+prompt = "Git author name"
+
+[vars.git_email]
+default = "you@example.com"
+prompt = "Git author email"
+
+[vars.work_email]
+# Leave empty if you do not use a separate work identity.
+default = ""
+prompt = "Work Git email"
+
+[vars.work_folder]
+default = "work"
+prompt = "Work folder name (for the git includeIf)"
+
+[dotfiles]
+"~/.atom"        = { source = "atom.symlink" }
+"~/.config/Code" = { source = "Code.config-symlink" }
+"~/.gitconfig"   = { source = "git/gitconfig.tera", mode = "template" }
+"~/.gitignore"   = { source = "git/gitignore.symlink" }
+"~/.gemrc"       = { source = "ruby/gemrc.symlink" }
+"~/.irbrc"       = { source = "ruby/irbrc.symlink" }
+"~/.byobu"       = { source = "system/byobu.symlink" }
+"~/.i3"          = { source = "system/i3.symlink", variants = [{ os = "linux" }] }
+"~/.tmux.conf"   = { source = "system/tmux.conf.symlink" }
+"~/.gvimrc"      = { source = "vim/gvimrc.symlink" }
+"~/.ideavimrc"   = { source = "vim/ideavimrc.symlink" }
+"~/.config/nvim" = { source = "vim/nvim.config-symlink" }
+"~/.vim"         = { source = "vim/vim.symlink" }
+"~/.vimrc"       = { source = "vim/vimrc.symlink" }
+"~/.zshrc"       = { source = "zsh/zshrc.symlink" }
+
+# The work identity is included by git/gitconfig.tera; this file holds only the
+# work email, so the public repository stays free of personal data. It is
+# removed again if work_email is empty.
+"~/.config/git/work.gitconfig" = {
+  source = "git/work.gitconfig.tera",
+  mode = "template",
+  remove_empty = true,
+}
+
+# Optional: let mise install host packages too. On macOS this uses Homebrew, on
+# Linux the distribution package manager; entries whose manager is unavailable
+# are skipped.
+[bootstrap.packages]
+git = "latest"
+vim = "latest"
+fzf = "latest"
+tmux = "latest"
+"apt:zsh" = { os = "linux" }
+
+# oh-my-zsh and the custom plugins live outside this repository.
+[bootstrap.repos]
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+"~/.oh-my-zsh/custom/plugins/zsh-vi-mode" = { url = "https://github.com/jeffreytse/zsh-vi-mode.git" }
+"~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git" }
+
+[bootstrap.mise_shell_activate]
+zsh = true
+
+[bootstrap.user]
+login_shell = "zsh"
+
+# Vim plugins are git submodules of this repository; tern_for_vim needs npm.
+[tasks.bootstrap]
+run = '''
+git -C "{{ config_root }}" submodule update --init --recursive
+tern_dir="{{ config_root }}/vim/vim.symlink/bundle/tern_for_vim"
+if command -v npm >/dev/null 2>&1 && [ -d "$tern_dir" ] && [ ! -d "$tern_dir/node_modules" ]; then
+  (cd "$tern_dir" && npm install)
+fi
+'''

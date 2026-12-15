@@ -1,2 +1,3 @@
-export PATH=/home/kjarnet/.opencode/bin:$PATH
-
+if [[ -d $HOME/.opencode/bin ]]; then
+  export PATH=$HOME/.opencode/bin:$PATH
+fi
