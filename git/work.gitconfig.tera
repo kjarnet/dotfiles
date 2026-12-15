@@ -1,0 +1,3 @@
+{% if vars.work_email %}[user]
+        email = {{ vars.work_email }}
+{% endif %}

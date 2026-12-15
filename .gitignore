@@ -1,5 +1,10 @@
+# mise local overrides (never commit personal or machine-specific values)
+/mise.local.toml
+/miserc.local.toml
+/system/mise.config-symlink/*.local.toml
+
+# legacy pre-mise gitconfig (personal; superseded by git/gitconfig.tera)
 /git/gitconfig.symlink
-/zsh/favfolder.zsh
 
 /vim/vim.symlink/.netrwhist
 /vim/vim.symlink/bundle/*/.git/**
