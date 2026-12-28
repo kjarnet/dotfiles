@@ -74,12 +74,8 @@ zsh = true
 [bootstrap.user]
 login_shell = "zsh"
 
-# Vim plugins are git submodules of this repository; tern_for_vim needs npm.
+# Vim plugins are git submodules of this repository.
 [tasks.bootstrap]
 run = '''
 git -C "{{ config_root }}" submodule update --init --recursive
-tern_dir="{{ config_root }}/vim/vim.symlink/bundle/tern_for_vim"
-if command -v npm >/dev/null 2>&1 && [ -d "$tern_dir" ] && [ ! -d "$tern_dir/node_modules" ]; then
-  (cd "$tern_dir" && npm install)
-fi
 '''
