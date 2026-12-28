@@ -1,7 +1,7 @@
 {
-  "plugins": ["oh-my-openagent@latest"],
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-4-5",
-  "autoupdate": true
+  "autoupdate": true,
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"]
 }
 

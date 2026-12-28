@@ -24,3 +24,6 @@ atom.symlink/blob-store/
 /Code.config-symlink/User/*
 !/Code.config-symlink/User/settings.json
 
+# Contains password
+opencode.config-symlink/service.json
+
